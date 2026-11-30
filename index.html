@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eine digitale Gedenk- und Informationsseite zum Alten Schlachthof Düsseldorf und den Deportationen während der NS-Zeit.">
+  <meta name="theme-color" content="#252a2d">
+  <title>Alter Schlachthof Düsseldorf – Erinnern</title>
+
+  <style>
+    /* =========================================================
+       GRUNDLAGEN: Farben, Schriftarten und globale Einstellungen
+       ========================================================= */
+    :root {
+      --ink: #252a2d;
+      --ink-soft: #41494d;
+      --paper: #f4f2ed;
+      --white: #fffefa;
+      --muted: #747a7b;
+      --line: #d9d6ce;
+      --blue: #536d7a;
+      --blue-dark: #344d59;
+      --gold: #a68b5b;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --shadow: 0 16px 42px rgba(27, 32, 34, .08);
+      --radius: 5px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+
+    /* =========================================================
+       KOPFBEREICH UND NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(37, 42, 45, .97);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: max-content;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: #d9c49b;
+      font-family: var(--serif);
+      font-size: 19px;
+    }
+    .brand-text { font-family: var(--serif); font-size: 17px; line-height: 1.2; }
+    .brand-text small {
+      display: block;
+      margin-top: 4px;
+      color: #c0c3c1;
+      font: 9px var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .main-nav { display: flex; align-items: center; gap: 28px; }
+    .main-nav a {
+      color: #e4e5e2;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: .03em;
+      transition: color .2s ease;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible { color: #d9c49b; }
+    .menu-toggle {
+      display: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      border-radius: 3px;
+      padding: 8px 11px;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       HERO: Einstieg und historischer Überblick
+       ========================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(28,34,37,.97) 0%, rgba(28,34,37,.88) 54%, rgba(28,34,37,.62) 100%),
+        linear-gradient(135deg, #53616a, #252a2d);
+      padding: 105px 0 96px;
+    }
+    /* Dezente Linienstruktur als Gestaltungselement – kein historisches Foto. */
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      top: -150px;
+      width: 570px;
+      height: 570px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: #d8c49d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 760px;
+      margin: 22px 0;
+      font: 500 clamp(42px, 6vw, 72px)/1.08 var(--serif);
+      letter-spacing: -.025em;
+    }
+    .hero p {
+      max-width: 670px;
+      color: #d6d9d7;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      margin-top: 35px;
+      color: #e3e1da;
+      font-size: 12px;
+      letter-spacing: .06em;
+    }
+    .hero-meta span::before { content: "—"; color: #c7ad7b; margin-right: 10px; }
+
+    /* =========================================================
+       ALLGEMEINE SEKTIONEN UND TYPOGRAFIE
+       ========================================================= */
+    section { padding: 86px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-kicker {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 10px 0 15px;
+      font: 500 clamp(32px, 4vw, 46px)/1.16 var(--serif);
+      letter-spacing: -.02em;
+    }
+    .section-heading p { max-width: 680px; color: var(--ink-soft); margin: 0; }
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 54px;
+      align-items: start;
+    }
+    .history-copy p { margin: 0 0 17px; color: var(--ink-soft); }
+    .fact-panel {
+      padding: 30px;
+      background: #e9e6de;
+      border-top: 3px solid var(--gold);
+    }
+    .fact-panel h3 { margin: 0 0 16px; font: 24px var(--serif); }
+    .fact-number {
+      display: block;
+      margin: 8px 0 0;
+      color: var(--blue-dark);
+      font: 48px/1 var(--serif);
+    }
+    .fact-panel p { margin: 8px 0 0; color: var(--ink-soft); font-size: 13px; }
+    .timeline {
+      margin-top: 28px;
+      padding-left: 20px;
+      border-left: 1px solid #c9c4b8;
+    }
+    .timeline-item { position: relative; margin: 0 0 22px; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .timeline-item strong { display: block; color: var(--blue-dark); font-size: 13px; }
+    .timeline-item span { color: var(--ink-soft); font-size: 13px; }
+
+    /* =========================================================
+       BIOGRAFIE-KARTEN
+       ========================================================= */
+    .people-section { background: var(--white); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .person-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 5px 18px rgba(20,25,28,.035);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .photo-placeholder {
+      min-height: 190px;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: #e4e5e1;
+      background: linear-gradient(135deg, #626b6d, #3c4549);
+      font: 16px var(--serif);
+    }
+    .photo-placeholder small {
+      display: block;
+      margin-top: 7px;
+      color: #c9cecb;
+      font: 10px var(--sans);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .card-body { padding: 22px; display: flex; flex: 1; flex-direction: column; }
+    .card-index {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .card-body h3 { margin: 7px 0 8px; font: 24px/1.2 var(--serif); }
+    .card-meta { margin: 0 0 12px; color: var(--blue-dark); font-size: 12px; font-weight: 700; }
+    .card-body p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .card-body .button { margin-top: auto; align-self: flex-start; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      color: white;
+      background: var(--blue-dark);
+      border: 1px solid var(--blue-dark);
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .button:hover, .button:focus-visible { background: var(--ink); border-color: var(--ink); }
+    .notice {
+      margin-top: 28px;
+      padding: 17px 20px;
+      border-left: 3px solid var(--gold);
+      background: #f1eee7;
+      color: #535a5b;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       BEREICH VERANTWORTLICHE / TÄTERPROFILE
+       ========================================================= */
+    .perpetrators-section { background: #e9e7e1; }
+    .perpetrators-section .person-card { background: #fdfcf8; }
+    .role-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-bottom: 10px;
+      padding: 4px 8px;
+      color: #4b5c62;
+      background: #e5e9e7;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .perpetrator-placeholder {
+      min-height: 145px;
+      background: linear-gradient(135deg, #555c5e, #343a3d);
+    }
+
+    /* =========================================================
+       QUELLEN UND FOOTER
+       ========================================================= */
+    .sources-section { padding: 62px 0; background: #f7f6f2; }
+    .sources-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 35px; }
+    .source-link {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--blue-dark);
+      font-size: 13px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+    .source-link:hover { color: var(--ink); }
+    footer { padding: 30px 0; color: #c8ccca; background: var(--ink); font-size: 11px; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    footer a { color: #e2d4b8; }
+
+    /* =========================================================
+       MODAL / POP-UP
+       ========================================================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 22px;
+      background: rgba(15,19,21,.78);
+    }
+    .modal.is-open { display: grid; }
+    .modal-dialog {
+      width: min(680px, 100%);
+      max-height: min(82vh, 760px);
+      overflow-y: auto;
+      padding: 34px;
+      background: var(--white);
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 13px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .modal-dialog h2 { padding-right: 35px; font-size: 34px; }
+    .modal-dialog p { color: var(--ink-soft); font-size: 14px; }
+    .modal-hint {
+      margin-top: 22px;
+      padding: 14px;
+      background: #efede7;
+      color: #62696a;
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       RESPONSIVE DESIGN: Tablet und Smartphone
+       ========================================================= */
+    @media (max-width: 850px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .history-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding: 82px 0 76px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 34px, 1120px); }
+      .nav-wrap { min-height: 68px; }
+      .menu-toggle { display: inline-block; }
+      .main-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px 22px;
+        background: var(--ink);
+        border-top: 1px solid rgba(255,255,255,.12);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .main-nav.is-open { display: flex; }
+      .hero { padding: 70px 0 65px; }
+      .hero p { font-size: 15px; }
+      section { padding: 64px 0; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .photo-placeholder { min-height: 210px; }
+      .sources-list { grid-template-columns: 1fr; }
+      .modal-dialog { padding: 27px 22px; }
+    }
+
+    /* Sichtbarer Tastaturfokus für bessere Bedienbarkeit */
+    :focus-visible { outline: 3px solid #b99b63; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Kopfzeile: Navigation zu den wichtigsten Seitenbereichen -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#start" aria-label="Zur Startseite">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span class="brand-text">Erinnern am Ort
+          <small>Alter Schlachthof · Düsseldorf</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+        Menü
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
+        <a href="#start">Start</a>
+        <a href="#der-ort">Der Ort</a>
+        <a href="#deportierte">7 Deportierte</a>
+        <a href="#verantwortliche">7 Täter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Einordnung des historischen Ortes -->
+    <section class="hero" id="start">
+      <div class="container">
+        <span class="eyebrow">Düsseldorf · 1941–1944</span>
+        <h1>Ein Ort. Viele Schicksale. Eine Verantwortung.</h1>
+        <p>
+          Der Alte Schlachthof in Düsseldorf-Derendorf war während der NS-Diktatur
+          eine Sammelstelle für die Deportation jüdischer Menschen aus dem gesamten
+          Regierungsbezirk Düsseldorf. Diese Seite erinnert an die Verfolgten und
+          fragt nach den Menschen und Institutionen, die an den Verbrechen beteiligt waren.
+        </p>
+        <div class="hero-meta">
+          <span>Erinnern</span>
+          <span>Biografien sichtbar machen</span>
+          <span>Verantwortung benennen</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historischer Hintergrund -->
+    <section id="der-ort">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Der historische Ort</span>
+          <h2>Die Großviehhalle als Sammelstelle</h2>
+          <p>
+            Was heute ein Ort des Lernens und Erinnerns ist, war während der
+            nationalsozialistischen Herrschaft Teil des Systems der Verfolgung und Deportation.
+          </p>
+        </div>
+
+        <div class="history-grid">
+          <div class="history-copy">
+            <p>
+              Ab Herbst 1941 mussten sich jüdische Männer, Frauen und Kinder aus dem
+              Regierungsbezirk Düsseldorf vor ihrer Deportation in der Großviehhalle
+              des städtischen Schlachthofs einfinden. Die Geheime Staatspolizeileitstelle
+              Düsseldorf organisierte die Transporte; weitere Behörden und Dienststellen
+              wirkten daran mit.
+            </p>
+            <p>
+              Die Menschen wurden registriert und durchsucht. Viele mussten eine Nacht
+              in der Halle verbringen. Am folgenden Morgen wurden sie zum nahe gelegenen
+              Güterbahnhof Düsseldorf-Derendorf gebracht und von dort in Ghettos und
+              Lager im besetzten Osteuropa deportiert.
+            </p>
+            <p>
+              Die Zielorte umfassten unter anderem Litzmannstadt (Łódź), Minsk, Riga,
+              Izbica und Theresienstadt. Die Ghettos waren für viele Menschen nur
+              Zwischenstationen auf dem Weg in Konzentrations- und Vernichtungslager.
+            </p>
+
+            <div class="timeline" aria-label="Historische Eckdaten">
+              <div class="timeline-item">
+                <strong>26./27. Oktober 1941</strong>
+                <span>Erster Transport aus Düsseldorf nach Litzmannstadt (Łódź).</span>
+              </div>
+              <div class="timeline-item">
+                <strong>1941 bis 1944</strong>
+                <span>Der Schlachthof wird für insgesamt sieben Deportationstransporte genutzt.</span>
+              </div>
+              <div class="timeline-item">
+                <strong>Seit 2016</strong>
+                <span>Der Erinnerungsort Alter Schlachthof befindet sich auf dem Campus der Hochschule Düsseldorf.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="fact-panel">
+            <h3>Ein Ort des Unrechts – ein Ort der Erinnerung</h3>
+            <span class="fact-number">≈ 6.000</span>
+            <p>
+              jüdische Männer, Frauen und Kinder aus dem Regierungsbezirk Düsseldorf
+              wurden über den Schlachthof deportiert. Die genaue Zahl wird in den
+              Quellen als Näherungswert angegeben.
+            </p>
+            <hr style="border:0;border-top:1px solid #d2cec4;margin:24px 0;">
+            <strong style="font:20px Georgia,serif;">Sieben Transporte</strong>
+            <p>
+              Die Deportationen führten in Ghettos und Lager im besetzten Osteuropa.
+              Viele der Deportierten wurden ermordet; nur wenige überlebten.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sieben Biografien deportierter Menschen -->
+    <section class="people-section" id="deportierte">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Die Menschen</span>
+          <h2>Sieben Biografien von Deportierten</h2>
+          <p>
+            Hinter jeder Zahl steht ein Mensch mit einem eigenen Leben, einer Familie,
+            Hoffnungen und Erinnerungen. Die folgenden Karten sind Bearbeitungsvorlagen
+            für recherchierte Einzelbiografien.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="deporteeGrid">
+          <!-- Die sieben Karten werden unten im JavaScript aus dem Datenbereich erzeugt. -->
+        </div>
+
+        <div class="notice">
+          <strong>Hinweis zur Recherche:</strong> Alle sieben Einträge sind ausdrücklich
+          Platzhalter. Bitte ersetze sie durch belegte Biografien. Verwende Fotos nur,
+          wenn Herkunft, Urheberrecht und Nutzungsrechte geklärt sind. Der Erinnerungsort
+          weist darauf hin, dass Bildmaterial seiner Online-Biografien aus rechtlichen
+          Gründen nicht einfach übernommen werden kann.
+        </div>
+      </div>
+    </section>
+
+    <!-- Sieben Profile von Tätern und Verantwortlichen -->
+    <section class="perpetrators-section" id="verantwortliche">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Täter und Institutionen</span>
+          <h2>Verantwortung sichtbar machen</h2>
+          <p>
+            Die Deportationen waren organisierte Verbrechen. Beteiligt waren verschiedene
+            Stellen des NS-Staats und der kommunalen Verwaltung. Die Profile sollen
+            konkrete Personen nur dann benennen, wenn ihre Rolle durch Quellen belegt ist.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="perpetratorGrid">
+          <!-- Die sieben Karten werden unten im JavaScript aus dem Datenbereich erzeugt. -->
+        </div>
+
+        <div class="notice">
+          <strong>Wissenschaftliche Sorgfalt:</strong> Die sieben Rollen unten sind
+          Recherchefelder und keine Behauptung, dass genau diese sieben Personen
+          verantwortlich waren. Unterscheide zwischen nachgewiesener Beteiligung,
+          institutioneller Verantwortung, Befehlswegen und bloßer zeitgenössischer
+          Funktion. Ergänze Nachkriegsverfahren nur mit belastbaren Belegen.
+        </div>
+      </div>
+    </section>
+
+    <!-- Quellenbereich: offizielle und fachlich einschlägige Informationen -->
+    <section class="sources-section" id="quellen">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Weiterführende Informationen</span>
+          <h2>Quellen und Recherche</h2>
+          <p>
+            Für die inhaltliche Ausarbeitung sollten möglichst Originalquellen,
+            wissenschaftliche Veröffentlichungen und die Dokumentation der Gedenk-
+            und Erinnerungsorte herangezogen werden.
+          </p>
+        </div>
+
+        <div class="sources-list">
+          <a class="source-link" href="https://www.hs-duesseldorf.de/hochschule/verwaltung/gebaeudemanagement/neubau-dokumentation/erinnerungsort-alter-schlachthof" target="_blank" rel="noopener noreferrer">
+            Hochschule Düsseldorf – Erinnerungsort Alter Schlachthof ↗
+          </a>
+          <a class="source-link" href="https://biografien.erinnerungsort.hs-duesseldorf.de/" target="_blank" rel="noopener noreferrer">
+            Digitales Archiv – Biografien des Erinnerungsortes ↗
+          </a>
+          <a class="source-link" href="https://www.erinnerungsort-duesseldorf.de/die-verschleppung-der-juedischen-bevoelkerung/" target="_blank" rel="noopener noreferrer">
+            Erinnerungsort Düsseldorf – Die Verschleppung der jüdischen Bevölkerung ↗
+          </a>
+          <a class="source-link" href="https://www.duesseldorf.de/mahn-und-gedenkstaette" target="_blank" rel="noopener noreferrer">
+            Mahn- und Gedenkstätte Düsseldorf ↗
+          </a>
+          <a class="source-link" href="https://www.bpb.de/themen/holocaust/erinnerungsorte/575044/erinnerungsort-alter-schlachthof-hochschule-duesseldorf/" target="_blank" rel="noopener noreferrer">
+            Bundeszentrale für politische Bildung – Erinnerungsort Alter Schlachthof ↗
+          </a>
+          <a class="source-link" href="https://www.duesseldorf.de/aktuelles/news/detailansicht/newsdetail/gedenktag-fuer-die-opfer-des-nationalsozialismus/" target="_blank" rel="noopener noreferrer">
+            Landeshauptstadt Düsseldorf – Gedenken an die Opfer des NS ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fußzeile: Angaben zum Projekt und Impressumsvorlage -->
+  <footer>
+    <div class="container footer-wrap">
+      <span>© <span id="year"></span> · Digitale Erinnerungsseite „Alter Schlachthof Düsseldorf“</span>
+      <span>
+        <a href="#impressum" id="imprintLink">Impressum / Projektangaben</a>
+        · Bildungsprojekt – keine offizielle Website der Hochschule Düsseldorf
+      </span>
+    </div>
+  </footer>
+
+  <!-- Ein gemeinsames Modal für alle Detailansichten -->
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Fenster schließen">×</button>
+      <span class="section-kicker" id="modalKicker">Biografische Informationen</span>
+      <h2 id="modalTitle">Titel</h2>
+      <div id="modalContent"></div>
+      <div class="modal-hint" id="modalHint">
+        Platzhalter: Hier recherchierte Informationen, Belege und Quellenangaben eintragen.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       DATENBEREICH 1: DEPORTIERTE
+       ---------------------------------------------------------
+       Ersetze die Platzhalter durch recherchierte Angaben.
+       Für Fotos: photo kann später z. B. "bilder/name.jpg" sein.
+       Keine erfundenen Namen oder Lebensdaten eintragen.
+       ========================================================= */
+    const deportees = [
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Deportationsdatum und Zielort belegen",
+        summary: "Hier einen kurzen, respektvollen Überblick zum Leben der Person vor der Verfolgung ergänzen.",
+        biography: "Ausführliche Biografie: Herkunft, Familie, Beruf, Wohnort, Verfolgung, Deportation und weiteres Schicksal anhand verlässlicher Quellen dokumentieren.",
+        source: "Quelle(n), Archivsignatur und gegebenenfalls Seitenzahl ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Litzmannstadt / Łódź – Datum prüfen",
+        summary: "Kurzer biografischer Platzhalter. Beschreibe die Person nicht ausschließlich über ihre Verfolgung.",
+        biography: "Ausführliche Biografie hier eintragen. Achte auf belegte Daten und kennzeichne Unsicherheiten transparent.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Minsk – Datum prüfen",
+        summary: "Kurzer biografischer Platzhalter mit Angaben zum Leben der Person vor der Deportation.",
+        biography: "Ausführliche Biografie hier eintragen. Familienbezüge und individuelle Lebensumstände nur mit Belegen nennen.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Riga – Datum prüfen",
+        summary: "Kurzer biografischer Platzhalter. Ergänze nur Informationen, die sich nachvollziehbar belegen lassen.",
+        biography: "Ausführliche Biografie hier eintragen. Deportationsweg und weiteres Schicksal sorgfältig recherchieren.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Izbica – Datum prüfen",
+        summary: "Kurzer biografischer Platzhalter zum individuellen Lebensweg.",
+        biography: "Ausführliche Biografie hier eintragen. Wenn das Schicksal ungeklärt ist, muss dies ausdrücklich so benannt werden.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Theresienstadt – Datum prüfen",
+        summary: "Kurzer biografischer Platzhalter. Ergänze beispielsweise Wohnort, Familie oder Beruf, sofern belegt.",
+        biography: "Ausführliche Biografie hier eintragen. Überlebens- und Todesdaten nur nach Prüfung seriöser Quellen aufnehmen.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      },
+      {
+        name: "Name recherchieren",
+        dates: "Lebensdaten ergänzen",
+        transport: "Zielort und Datum anhand der Akten bestimmen",
+        summary: "Kurzer biografischer Platzhalter, der die Person als Individuum sichtbar macht.",
+        biography: "Ausführliche Biografie hier eintragen. Nutze möglichst mehrere voneinander unabhängige Belege.",
+        source: "Quelle(n) und genaue Fundstelle ergänzen."
+      }
+    ];
+
+    /* =========================================================
+       DATENBEREICH 2: TÄTER UND VERANTWORTLICHE
+       ---------------------------------------------------------
+       Die folgenden Einträge sind Rollen-/Recherchefelder,
+       keine Namen realer Täter. Erst nach Quellenprüfung ersetzen.
+       ========================================================= */
+    const perpetrators = [
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Gestapo – Leitungsebene",
+        responsibility: "Befehlswege, Planung und Organisation der Deportationen anhand konkreter Akten prüfen.",
+        after: "Nachkriegszeit, Ermittlungen, Verfahren und Urteil nur mit überprüfbaren Quellen ergänzen."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Gestapo – Sachbearbeitung",
+        responsibility: "Mögliche Beteiligung an Listen, Vorladungen, Registrierung oder Transportvorbereitung belegen.",
+        after: "Ermittlungsakten, Entnazifizierungsverfahren und Strafverfahren recherchieren."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Schutzpolizei",
+        responsibility: "Rolle bei Bewachung, Absperrung und Begleitung der Deportierten konkret nachweisen.",
+        after: "Nachkriegsbiografie und mögliche Strafverfolgung mit Akten belegen."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Stadtverwaltung",
+        responsibility: "Administrative Unterstützung und Zuständigkeiten differenziert untersuchen.",
+        after: "Personalakten, Spruchkammer- und Ermittlungsunterlagen prüfen."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Finanzverwaltung",
+        responsibility: "Beteiligung an Erfassung, Einziehung und Verwertung jüdischen Eigentums belegen.",
+        after: "Rolle nach 1945 und mögliche Verfahren nur quellenbasiert darstellen."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Reichsbahn / Transportorganisation",
+        responsibility: "Organisatorische Beteiligung am Transportwesen und konkrete Zuständigkeiten untersuchen.",
+        after: "Nachkriegsverlauf und juristische Aufarbeitung recherchieren."
+      },
+      {
+        name: "Person / Dienststelle recherchieren",
+        role: "Weitere beteiligte Stelle",
+        responsibility: "Eine weitere nachweislich beteiligte Person oder Institution mit Belegen darstellen.",
+        after: "Nachkriegszeit und mögliche Strafverfolgung anhand belastbarer Dokumente ergänzen."
+      }
+    ];
+
+    /* =========================================================
+       KARTEN ERZEUGEN
+       Die Inhalte stammen aus den beiden Datenlisten oben.
+       ========================================================= */
+    const deporteeGrid = document.getElementById("deporteeGrid");
+    const perpetratorGrid = document.getElementById("perpetratorGrid");
+
+    deportees.forEach((person, index) => {
+      const card = document.createElement("article");
+      card.className = "person-card";
+      card.innerHTML = `
+        <div class="photo-placeholder" aria-label="Fotoplatzhalter">
+          Foto der Person
+          <small>Bilddatei / Bildrechte ergänzen</small>
+        </div>
+        <div class="card-body">
+          <span class="card-index">Biografie ${String(index + 1).padStart(2, "0")}</span>
+          <h3>${escapeHTML(person.name)}</h3>
+          <div class="card-meta">${escapeHTML(person.dates)}</div>
+          <div class="card-meta">${escapeHTML(person.transport)}</div>
+          <p>${escapeHTML(person.summary)}</p>
+          <button class="button" type="button" data-kind="deportee" data-index="${index}">Mehr erfahren</button>
+        </div>`;
+      deporteeGrid.appendChild(card);
+    });
+
+    perpetrators.forEach((person, index) => {
+      const card = document.createElement("article");
+      card.className = "person-card";
+      card.innerHTML = `
+        <div class="photo-placeholder perpetrator-placeholder" aria-label="Bildplatzhalter">
+          Porträt / Dokument
+          <small>Nur mit geprüften Bildrechten verwenden</small>
+        </div>
+        <div class="card-body">
+          <span class="card-index">Profil ${String(index + 1).padStart(2, "0")}</span>
+          <h3>${escapeHTML(person.name)}</h3>
+          <span class="role-tag">${escapeHTML(person.role)}</span>
+          <p>${escapeHTML(person.responsibility)}</p>
+          <button class="button" type="button" data-kind="perpetrator" data-index="${index}">Details ansehen</button>
+        </div>`;
+      perpetratorGrid.appendChild(card);
+    });
+
+    /* =========================================================
+       SICHERHEIT: Texte vor Einfügen in HTML maskieren
+       ========================================================= */
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[character]);
+    }
+
+    /* =========================================================
+       MODAL: Öffnen, Inhalte einsetzen und schließen
+       ========================================================= */
+    const modal = document.getElementById("detailModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalKicker = document.getElementById("modalKicker");
+    const modalContent = document.getElementById("modalContent");
+    const modalHint = document.getElementById("modalHint");
+    const modalClose = document.getElementById("modalClose");
+    let lastFocusedElement = null;
+
+    function openModal(kind, index) {
+      lastFocusedElement = document.activeElement;
+      if (kind === "deportee") {
+        const person = deportees[index];
+        modalKicker.textContent = "Biografie einer deportierten Person";
+        modalTitle.textContent = person.name;
+        modalContent.innerHTML = `
+          <p><strong>Lebensdaten:</strong> ${escapeHTML(person.dates)}</p>
+          <p><strong>Deportation:</strong> ${escapeHTML(person.transport)}</p>
+          <p>${escapeHTML(person.biography)}</p>`;
+        modalHint.textContent = "Quellenhinweis: " + person.source;
+      } else {
+        const person = perpetrators[index];
+        modalKicker.textContent = "Täter und institutionelle Verantwortung";
+        modalTitle.textContent = person.name;
+        modalContent.innerHTML = `
+          <p><strong>Funktion / Rolle:</strong> ${escapeHTML(person.role)}</p>
+          <p><strong>Verantwortung:</strong> ${escapeHTML(person.responsibility)}</p>
+          <p><strong>Nachkriegszeit / Strafverfolgung:</strong> ${escapeHTML(person.after)}</p>`;
+        modalHint.textContent = "Ergänze hier konkrete Belege, Archivsignaturen und Literatur.";
+      }
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("button[data-kind]");
+      if (button) openModal(button.dataset.kind, Number(button.dataset.index));
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+
+    /* =========================================================
+       MOBILE-NAVIGATION
+       ========================================================= */
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* Jahreszahl automatisch aktualisieren */
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* Impressum-Vorlage: Projektangaben müssen vor Veröffentlichung ergänzt werden. */
+    document.getElementById("imprintLink").addEventListener("click", event => {
+      event.preventDefault();
+      modalKicker.textContent = "Impressum";
+      modalTitle.textContent = "Angaben zum Projekt";
+      modalContent.innerHTML = `
+        <p><strong>Projekt / Herausgeber:</strong> [Name oder Institution ergänzen]</p>
+        <p><strong>Kontakt:</strong> [Kontaktmöglichkeit ergänzen]</p>
+        <p><strong>Inhaltlich verantwortlich:</strong> [Name und Anschrift ergänzen]</p>
+        <p><strong>Bildnachweise:</strong> [Für jedes verwendete Bild Urheber, Quelle und Lizenz eintragen]</p>
+        <p><strong>Hinweis:</strong> Diese Seite ist ein eigenständiges Bildungs-/Gedenkprojekt und keine offizielle Website der Hochschule Düsseldorf.</p>`;
+      modalHint.textContent = "Vor einer Veröffentlichung müssen die Angaben geprüft und vollständig ergänzt werden.";
+      lastFocusedElement = event.currentTarget;
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      modalClose.focus();
+    });
+  </script>
+</body>
+</html>
