@@ -419,6 +419,221 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
     }
+
+    /* =========================================================
+       NEUES DESIGN: angelehnt an den klaren, modernen Aufbau
+       der Schulwebsite – mit eigenständiger Gedenkseiten-Identität
+       ========================================================= */
+    :root {
+      --ink: #1d2b3a;
+      --ink-soft: #465565;
+      --paper: #f4f7fa;
+      --white: #ffffff;
+      --muted: #687789;
+      --line: #dce4ec;
+      --blue: #1769aa;
+      --blue-dark: #124d7d;
+      --gold: #8aa8c2;
+      --serif: Arial, Helvetica, sans-serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --shadow: 0 10px 30px rgba(20, 50, 80, .08);
+      --radius: 4px;
+    }
+
+    body { background: #f4f7fa; color: var(--ink); }
+    .site-header {
+      background: #fff;
+      color: #1d2b3a;
+      border-bottom: 1px solid #dce4ec;
+      box-shadow: 0 3px 14px rgba(20, 50, 80, .05);
+    }
+    .site-header::before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: #1769aa;
+    }
+    .nav-wrap { min-height: 82px; }
+    .brand { gap: 13px; }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 0;
+      background: #1769aa;
+      color: #fff;
+      font: 700 22px Arial, sans-serif;
+      border-radius: 2px;
+    }
+    .brand-text {
+      color: #173b5b;
+      font: 700 17px/1.2 Arial, Helvetica, sans-serif;
+      letter-spacing: -.02em;
+    }
+    .brand-text small {
+      color: #657789;
+      font: 10px Arial, Helvetica, sans-serif;
+      letter-spacing: .12em;
+    }
+    .main-nav { gap: 25px; }
+    .main-nav a {
+      position: relative;
+      color: #29445d;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      padding: 31px 0 29px;
+    }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 20px;
+      height: 3px;
+      background: #1769aa;
+      transition: right .2s ease;
+    }
+    .main-nav a:hover, .main-nav a:focus-visible { color: #1769aa; }
+    .main-nav a:hover::after, .main-nav a:focus-visible::after { right: 0; }
+    .menu-toggle {
+      color: #1769aa;
+      border: 1px solid #b9cddd;
+      border-radius: 3px;
+      background: #fff;
+    }
+
+    .hero {
+      padding: 112px 0 104px;
+      background:
+        linear-gradient(105deg, rgba(10, 48, 82, .96), rgba(20, 91, 145, .88)),
+        linear-gradient(135deg, #1769aa, #0d365a);
+    }
+    .hero::after {
+      right: -80px;
+      top: -180px;
+      width: 650px;
+      height: 650px;
+      border-color: rgba(255,255,255,.15);
+      box-shadow: 0 0 0 65px rgba(255,255,255,.035), 0 0 0 130px rgba(255,255,255,.025);
+    }
+    .eyebrow {
+      color: #c9e4f8;
+      letter-spacing: .15em;
+    }
+    .hero h1 {
+      max-width: 820px;
+      font: 700 clamp(38px, 5.5vw, 66px)/1.08 Arial, Helvetica, sans-serif;
+      letter-spacing: -.04em;
+    }
+    .hero p {
+      max-width: 720px;
+      color: #e4eff7;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .hero-meta { color: #e1edf6; }
+    .hero-meta span::before { color: #a9d2ef; }
+
+    section { padding: 78px 0; }
+    .section-kicker {
+      color: #1769aa;
+      letter-spacing: .13em;
+    }
+    h2 {
+      color: #183b5a;
+      font: 700 clamp(30px, 3.8vw, 43px)/1.15 Arial, Helvetica, sans-serif;
+      letter-spacing: -.035em;
+    }
+    .section-heading p { color: #536477; }
+    .history-copy p { color: #465565; }
+    .fact-panel {
+      background: #eaf2f8;
+      border-top: 4px solid #1769aa;
+      box-shadow: var(--shadow);
+    }
+    .fact-panel h3 { color: #183b5a; font: 700 22px Arial, Helvetica, sans-serif; }
+    .fact-number { color: #1769aa; font: 700 48px/1 Arial, Helvetica, sans-serif; }
+    .timeline { border-left-color: #b7cddd; }
+    .timeline-item::before { background: #1769aa; }
+    .timeline-item strong { color: #1769aa; }
+
+    .people-section { background: #fff; }
+    .cards-grid { gap: 22px; }
+    .person-card {
+      border: 1px solid #dce4ec;
+      border-radius: 4px;
+      box-shadow: 0 5px 20px rgba(20, 50, 80, .055);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .person-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(20, 50, 80, .11);
+    }
+    .photo-placeholder {
+      background: linear-gradient(135deg, #426d91, #1d4668);
+    }
+    .card-index { color: #1769aa; }
+    .card-body h3 {
+      color: #183b5a;
+      font: 700 21px/1.25 Arial, Helvetica, sans-serif;
+    }
+    .card-meta { color: #1769aa; }
+    .card-body p { color: #647487; }
+    .button {
+      background: #1769aa;
+      border-color: #1769aa;
+      border-radius: 3px;
+      font-size: 12px;
+      letter-spacing: .02em;
+    }
+    .button:hover, .button:focus-visible {
+      background: #124d7d;
+      border-color: #124d7d;
+    }
+    .notice {
+      border-left-color: #1769aa;
+      background: #edf4f9;
+      color: #45596c;
+    }
+
+    .perpetrators-section { background: #edf2f6; }
+    .perpetrators-section .person-card { background: #fff; }
+    .role-tag {
+      color: #174e78;
+      background: #e5f0f8;
+    }
+    .perpetrator-placeholder {
+      background: linear-gradient(135deg, #526d83, #273f54);
+    }
+    .sources-section { background: #fff; }
+    .source-link { color: #1769aa; border-bottom-color: #dce4ec; }
+    .source-link:hover { color: #124d7d; }
+    footer {
+      color: #d5e1eb;
+      background: #123b5d;
+      border-top: 5px solid #1769aa;
+    }
+    footer a { color: #b9dcf4; }
+    .modal-dialog {
+      border-top: 5px solid #1769aa;
+      border-radius: 4px;
+    }
+    .modal-dialog h2 { color: #183b5a; }
+    .modal-hint { background: #edf4f9; color: #52677a; }
+
+    @media (max-width: 620px) {
+      .nav-wrap { min-height: 70px; }
+      .main-nav {
+        top: 75px;
+        background: #fff;
+        border-top: 1px solid #dce4ec;
+        box-shadow: 0 10px 18px rgba(20, 50, 80, .08);
+      }
+      .main-nav a { padding: 4px 0; color: #29445d; }
+      .main-nav a::after { bottom: -3px; }
+      .hero { padding: 76px 0 72px; }
+    }
+
   </style>
 </head>
 
@@ -427,8 +642,8 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#start" aria-label="Zur Startseite">
-        <span class="brand-mark" aria-hidden="true">E</span>
-        <span class="brand-text">Erinnern am Ort
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-text">Gedenkseite
           <small>Alter Schlachthof · Düsseldorf</small>
         </span>
       </a>
@@ -550,14 +765,6 @@
         <div class="cards-grid" id="deporteeGrid">
           <!-- Die sieben Karten werden unten im JavaScript aus dem Datenbereich erzeugt. -->
         </div>
-
-        <div class="notice">
-          <strong>Hinweis zur Recherche:</strong> Alle sieben Einträge sind ausdrücklich
-          Platzhalter. Bitte ersetze sie durch belegte Biografien. Verwende Fotos nur,
-          wenn Herkunft, Urheberrecht und Nutzungsrechte geklärt sind. Der Erinnerungsort
-          weist darauf hin, dass Bildmaterial seiner Online-Biografien aus rechtlichen
-          Gründen nicht einfach übernommen werden kann.
-        </div>
       </div>
     </section>
 
@@ -659,61 +866,61 @@
        ========================================================= */
     const deportees = [
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Deportationsdatum und Zielort belegen",
-        summary: "Hier einen kurzen, respektvollen Überblick zum Leben der Person vor der Verfolgung ergänzen.",
-        biography: "Ausführliche Biografie: Herkunft, Familie, Beruf, Wohnort, Verfolgung, Deportation und weiteres Schicksal anhand verlässlicher Quellen dokumentieren.",
-        source: "Quelle(n), Archivsignatur und gegebenenfalls Seitenzahl ergänzen."
+         name: "Leopold Sternberg",
+         dates: "27.09.1868 Meppen – 21.09.1942 Treblinka",
+         transport: "Juli 1942: Deportation über Düsseldorf nach Theresienstadt",
+         summary: "Essener Unternehmer, dessen Firma zwangsweise arisiert wurde.",
+         biography: "Leopold Sternberg wurde am 27. September 1868 in Meppen geboren. 1903 heiratete er Frieda Kaufmann. Gemeinsam hatten sie drei Kinder: Walter, Erich und Liesel. 1933 übernahm er eine Firma für Herrenwäsche in Essen. 1938 wurde sein Unternehmen zwangsweise arisiert. Seine Kinder konnten 1939 ins Ausland fliehen. Seine Ehefrau starb 1940. 1942 musste Sternberg in das Sammellager Holbeckshof in Essen-Steele ziehen. Im Juli 1942 wurde er über Düsseldorf in das Ghetto Theresienstadt deportiert. Am 21. September 1942 wurde er in das Vernichtungslager Treblinka deportiert und dort ermordet.",
+         source: "Erinnerungsort Alter Schlachthof"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Litzmannstadt / Łódź – Datum prüfen",
-        summary: "Kurzer biografischer Platzhalter. Beschreibe die Person nicht ausschließlich über ihre Verfolgung.",
-        biography: "Ausführliche Biografie hier eintragen. Achte auf belegte Daten und kennzeichne Unsicherheiten transparent.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
+         name: "Max Rosenberg",
+         dates: "07.07.1880 Kleve – Todesdatum unbekannt",
+         transport: "10.11.1941: Deportation vom Güterbahnhof Derendorf nach Minsk",
+         summary: "Düsseldorfer Getreidegroßhändler, der gemeinsam mit seiner Ehefrau deportiert wurde.",
+         biography: "Max Rosenberg wurde am 7. Juli 1880 in Kleve geboren. Seine Eltern waren Michael und Leonore Rosenberg. Er arbeitete als Getreidegroßhändler und war mit Irma Rosenberg verheiratet. Gemeinsam hatten sie einen Sohn namens Werner, der 1913 geboren wurde. Die Familie wohnte zunächst in der Königsallee 64 in Düsseldorf. Am 24. April 1933 zog sie in die Luegallee 12 nach Düsseldorf-Oberkassel. Ihr Sohn Werner floh später nach Paris. Am 28. August 1941 mussten Max und Irma Rosenberg in ein sogenanntes Judenhaus in der Teutonenstraße 9 umziehen. Am 9. November 1941 ordnete die Gestapo an, dass sich das Ehepaar am Düsseldorfer Schlachthof einfinden musste. Am 10. November 1941 wurden sie vom Güterbahnhof Derendorf in das Ghetto Minsk deportiert. Wann und wo Max Rosenberg starb, ist nicht genau bekannt.",
+         source: "Erinnerungsort Alter Schlachthof"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Minsk – Datum prüfen",
-        summary: "Kurzer biografischer Platzhalter mit Angaben zum Leben der Person vor der Deportation.",
-        biography: "Ausführliche Biografie hier eintragen. Familienbezüge und individuelle Lebensumstände nur mit Belegen nennen.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
+         name: "Henriette Wolff",
+         dates: "1921 – 1942",
+         transport: "22.04.1942: Deportation in das Ghetto Izbica",
+         summary: "Näherin aus Mönchengladbach, die gemeinsam mit ihrem Sohn und ihren Eltern deportiert wurde.",
+         biography: "Henriette Wolff war eine Näherin aus Mönchengladbach. Sie lebte gemeinsam mit ihrem Sohn Denny und ihren Eltern. Von Dezember 1941 bis Januar 1942 hielt sie sich in Düsseldorf auf. Am 18. Januar 1942 wurde sie am Hauptbahnhof kontrolliert. Dabei wurde festgestellt, dass sie keinen Judenstern trug. Außerdem wurde ihr der Diebstahl eines Handtuchs vorgeworfen. Daraufhin wurde sie von der Gestapo festgenommen und inhaftiert. Während ihrer Haft mussten ihr Sohn Denny und ihre Großeltern in eine sogenannte Judenwohnung umziehen. Am 21. April 1942 wurde Henriette Wolff zum Düsseldorfer Schlachthof gebracht. Dort kam es zur Wiedervereinigung mit ihrer Familie. Am 22. April 1942 wurde sie gemeinsam mit ihrem Sohn und ihren Eltern in das Ghetto Izbica deportiert. Niemand aus der Familie überlebte.",
+         source: "Erinnerungsort Alter Schlachthof"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Riga – Datum prüfen",
-        summary: "Kurzer biografischer Platzhalter. Ergänze nur Informationen, die sich nachvollziehbar belegen lassen.",
-        biography: "Ausführliche Biografie hier eintragen. Deportationsweg und weiteres Schicksal sorgfältig recherchieren.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
+         name: "Klara Wege",
+         dates: "1888 Hilden – 1942 Minsk",
+         transport: "10.11.1941: Deportation vom Düsseldorfer Schlachthof in das Ghetto Minsk",
+         summary: "Düsseldorfer Unternehmerin, die gemeinsam mit ihrer Mutter deportiert wurde.",
+         biography: "Klara Wege wurde 1888 in Hilden geboren. 1932 heiratete sie den Unternehmer Fritz Wege und zog nach Düsseldorf. Nach dem Tod ihres Mannes im Jahr 1934 führte sie dessen Geschäfte weiter. Während der Pogromnacht 1938 wurden ihr Vater Nathan Meyer und ihr Bruder Leo schwer misshandelt. Ihr Vater starb kurze Zeit später. Anschließend lebte Klara Wege gemeinsam mit ihrer Mutter in Düsseldorf. Später musste sie in ein sogenanntes Judenhaus ziehen. Am 9. November 1941 wurde sie zusammen mit ihrer Mutter und weiteren Angehörigen im Düsseldorfer Schlachthof festgehalten. Einen Tag später erfolgte die Deportation in das Ghetto Minsk. Sie überlebte den Holocaust nicht. Ein Stolperstein in der Gerresheimer Straße 189/191 in Düsseldorf erinnert an ihr Schicksal.",
+         source: "Erinnerungsort Alter Schlachthof"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Izbica – Datum prüfen",
-        summary: "Kurzer biografischer Platzhalter zum individuellen Lebensweg.",
-        biography: "Ausführliche Biografie hier eintragen. Wenn das Schicksal ungeklärt ist, muss dies ausdrücklich so benannt werden.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
+         name: "Berthold Winter",
+         dates: "04.06.1897 Düsseldorf – 12.04.1976 Düsseldorf",
+         transport: "17.09.1944: Verschleppung in ein Arbeitslager bei Lenne/Holzminden; später nach Theresienstadt",
+         summary: "Jüdischer Viehhändler aus Düsseldorf, der die Verfolgung überlebte.",
+         biography: "Berthold Winter wurde am 4. Juni 1897 in Düsseldorf geboren und stammte aus einer jüdischen Viehhändlerfamilie. Er arbeitete zunächst als Einkäufer und machte sich 1931 als Viehagent und Gewürzhändler auf dem Düsseldorfer Schlachthof selbstständig. Ab April 1933 durfte er das Schlachthofgelände nicht mehr betreten. Ab 1939 musste Winter Zwangsarbeit leisten. Seine Geschwister Hedwig und Edgar wurden 1941 nach Minsk deportiert und ermordet. Seine Mutter Johanna wurde 1942 nach Theresienstadt deportiert und starb dort. Durch seine Ehe mit der Katholikin Anna Becker war Winter zunächst vor einer Deportation geschützt. Am 17. September 1944 musste er sich jedoch am Düsseldorfer Schlachthof einfinden. Von dort wurde er in ein Arbeitslager bei Lenne/Holzminden verschleppt. Über ein weiteres Arbeitslager gelangte er 1945 in das Ghetto Theresienstadt. Dort erlebte er am 8. Mai 1945 die Befreiung. Nach seiner Rückkehr nach Düsseldorf beteiligte er sich am Wiederaufbau der jüdischen Gemeinde. Er starb am 12. April 1976 in Düsseldorf.",
+         source: "Erinnerungsort Alter Schlachthof"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Theresienstadt – Datum prüfen",
-        summary: "Kurzer biografischer Platzhalter. Ergänze beispielsweise Wohnort, Familie oder Beruf, sofern belegt.",
-        biography: "Ausführliche Biografie hier eintragen. Überlebens- und Todesdaten nur nach Prüfung seriöser Quellen aufnehmen.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
+         name: "Hilde Sherman-Zander",
+         dates: "22.03.1923 Wanlo – 11.03.2011 Jerusalem",
+         transport: "10.12.1941: Deportation über den Düsseldorfer Schlachthof in das Ghetto Riga",
+         summary: "Überlebende des Ghettos Riga, die später wichtige Erinnerungen an die Deportationen veröffentlichte.",
+         biography: "Hilde Zander wurde am 22. März 1923 in Wanlo geboren und wuchs in der Nähe von Mönchengladbach auf. Im Dezember 1941 sollte ihr Verlobter Kurt Winter nach Riga deportiert werden. Um bei ihm bleiben zu können, entschied sie sich, ihn zu begleiten. Die beiden heirateten am 6. Dezember 1941. Am 10. Dezember 1941 wurden sie über den Düsseldorfer Schlachthof in das Ghetto Riga deportiert. Dort musste Hilde unter schwierigen Bedingungen leben und Zwangsarbeit leisten. Ihr Mann Kurt überlebte das Ghetto nicht. Hilde Sherman-Zander überlebte die Verfolgung und konnte später über ihre Erlebnisse berichten. Nach dem Krieg heiratete sie Willy Sherman und wanderte mit ihm nach Kolumbien aus. Später lebte sie in Israel. Ihre Erinnerungen sind bis heute eine wichtige Quelle zur Geschichte des Ghettos Riga und der Deportationen.",
+         source: "Digitales Archiv Erinnerungsort Alter Schlachthof; Erinnerungsort Alter Schlachthof in Leichter Sprache"
       },
       {
-        name: "Name recherchieren",
-        dates: "Lebensdaten ergänzen",
-        transport: "Zielort und Datum anhand der Akten bestimmen",
-        summary: "Kurzer biografischer Platzhalter, der die Person als Individuum sichtbar macht.",
-        biography: "Ausführliche Biografie hier eintragen. Nutze möglichst mehrere voneinander unabhängige Belege.",
-        source: "Quelle(n) und genaue Fundstelle ergänzen."
-      }
+         name: "Erwin Liffmann",
+         dates: "08.02.1914 Mönchengladbach – 28.01.2010 Australien",
+         transport: "27.10.1941: Deportation über Düsseldorf in das Ghetto Litzmannstadt (Łódź)",
+         summary: "Überlebender mehrerer Konzentrationslager, der nach dem Krieg nach Australien auswanderte.",
+         biography: "Erwin Liffmann wurde am 8. Februar 1914 in Mönchengladbach geboren. Er stammte aus einer jüdischen Familie und erlernte den Beruf des Fleischers. Ab 1939 musste er Zwangsarbeit leisten. Am 27. Oktober 1941 wurde er gemeinsam mit seinem Vater und seinen Geschwistern über den Düsseldorfer Schlachthof in das Ghetto Litzmannstadt (Łódź) deportiert. Dort musste er täglich Zwangsarbeit leisten. Im Dezember 1941 heiratete er Irmgard Kerp. Im März 1944 wurde er zur Zwangsarbeit nach Tschenstochau gebracht. Später kam er über das Konzentrationslager Buchenwald in das Außenlager Sonneberg. Kurz vor Kriegsende gelang ihm während eines Todesmarsches die Flucht. Seine Ehefrau und mehrere Familienmitglieder wurden ermordet. Nach dem Krieg heiratete er die ebenfalls verfolgte Grete Leven. 1947 wanderte das Ehepaar nach Australien aus. Erwin Liffmann starb am 28. Januar 2010.",
+         source: "Digitales Archiv Erinnerungsort Alter Schlachthof; Gedenkstätte Buchenwald"
+},
     ];
 
     /* =========================================================
@@ -724,47 +931,47 @@
        ========================================================= */
     const perpetrators = [
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Gestapo – Leitungsebene",
-        responsibility: "Befehlswege, Planung und Organisation der Deportationen anhand konkreter Akten prüfen.",
-        after: "Nachkriegszeit, Ermittlungen, Verfahren und Urteil nur mit überprüfbaren Quellen ergänzen."
+        name: "Georg Pütz",
+        role: "Exekutivbeamter im Judenreferat der Gestapo Düsseldorf",
+        responsibility: "Georg Pütz wurde am 14. September 1906 in Köln geboren. Nach einer kaufmännischen Ausbildung bewarb er sich bei der Polizei in Bonn. 1929 kam er zunächst zur Krefelder und später zur Düsseldorfer Schutzpolizei. Er war Mitglied der NSDAP und der SS. 1939 bewarb er sich bei der Gestapo und arbeitete ab 1940 im Außendienst des sogenannten Judenreferats der Gestapo Düsseldorf. In dieser Funktion war er an der Durchführung der Deportationen jüdischer Menschen beteiligt. Er galt als besonders rücksichtsloser und fanatischer Judenhasser.",
+        after: "Nach dem Krieg tauchte Pütz zunächst unter, wurde jedoch 1949 erkannt und angeklagt. Das Landgericht Düsseldorf verurteilte ihn zu acht Jahren Zuchthaus. 1952 wurde er auf Bewährung entlassen. Eine Rückkehr in den Polizeidienst war ihm nicht erlaubt. Er starb am 20. August 1971 in Troisdorf."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Gestapo – Sachbearbeitung",
-        responsibility: "Mögliche Beteiligung an Listen, Vorladungen, Registrierung oder Transportvorbereitung belegen.",
-        after: "Ermittlungsakten, Entnazifizierungsverfahren und Strafverfahren recherchieren."
+        name: "Dr. Hanns Windgassen",
+        role: "NS-Funktionär und Verwaltungsdezernent, später Bürgermeister in Riga",
+        responsibility: "Hanns Windgassen wurde am 21. Oktober 1904 in Wuppertal geboren. Der promovierte Jurist arbeitete ab 1932 als Rechtsberater der NSDAP-Gauleitung. 1933 war er an der politisch motivierten Entlassung Düsseldorfer Verwaltungsbeamter beteiligt. 1934 wurde er Verwaltungsdezernent und war unter anderem für den Düsseldorfer Schlachthof zuständig. 1938 wechselte er nach Osnabrück und wurde dort Bürgermeister und Kämmerer. Ab 1941 arbeitete er in der deutschen Besatzungsverwaltung in Riga. Dort war er Bürgermeister und mitverantwortlich für die Verwaltung und wirtschaftliche Ausbeutung des jüdischen Ghettos.",
+        after: "Nach dem Krieg wurde Windgassen 1949 im Entnazifizierungsverfahren als unbelastet eingestuft. Für seine Tätigkeiten während der NS-Zeit wurde er nie gerichtlich belangt. Er starb 1971 in Krefeld."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Schutzpolizei",
-        responsibility: "Rolle bei Bewachung, Absperrung und Begleitung der Deportierten konkret nachweisen.",
-        after: "Nachkriegsbiografie und mögliche Strafverfolgung mit Akten belegen."
+        name: "Reinhard Breder",
+        role: "Gestapobeamter und späterer Leiter der Gestapo in Frankfurt",
+        responsibility: "Reinhard Breder wurde am 2. Februar 1911 in Steinhagen geboren und studierte Jura. 1933 trat er der SS bei und arbeitete für den Sicherheitsdienst der SS. 1940 wechselte er zur Gestapo Düsseldorf und wurde dort stellvertretender Leiter. 1942 wurde er nach Minsk versetzt. Dort war er stellvertretender Kommandeur der Sicherheitspolizei. Im Februar 1943 war er an der Auflösung des Ghettos in Sluzk beteiligt. Im März 1943 leitete er ein Einsatzkommando. Im September desselben Jahres wurde er Leiter der Gestapo in Frankfurt.",
+        after: "Nach dem Krieg wurde Breder kurzzeitig interniert. Später arbeitete er als Finanzberater. Zwei Ermittlungsverfahren gegen ihn wurden eingestellt. Er starb am 22. Oktober 2002 in Köln."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Stadtverwaltung",
-        responsibility: "Administrative Unterstützung und Zuständigkeiten differenziert untersuchen.",
-        after: "Personalakten, Spruchkammer- und Ermittlungsunterlagen prüfen."
+        name: "Dr. Walter Albath",
+        role: "Leiter der Gestapo Düsseldorf von 1941 bis 1943",
+        responsibility: "Walter Albath war Jurist und überzeugter Nationalsozialist. 1933 trat er der NSDAP und der SS bei. Ab 1935 arbeitete er für die Gestapo. Nach dem deutschen Überfall auf Polen leitete er das Einsatzkommando 3, das zahlreiche jüdische Menschen und politische Gegner ermordete. Von 1941 bis 1943 war Albath Leiter der Gestapo Düsseldorf. Unter seiner Verantwortung wurden mehr als 4.000 jüdische Menschen deportiert. Ab 1943 war er Inspekteur der Sicherheitspolizei und des Sicherheitsdienstes in Düsseldorf. In dieser Funktion war er auch an Verbrechen gegen ausländische Zwangsarbeiter beteiligt.",
+        after: "Nach dem Krieg wurde Albath zu 15 Jahren Haft verurteilt, jedoch bereits 1955 entlassen. Spätere Ermittlungen wegen seiner Beteiligung an den Judendeportationen wurden 1970 eingestellt. Er starb 1989 in Dortmund."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Finanzverwaltung",
-        responsibility: "Beteiligung an Erfassung, Einziehung und Verwertung jüdischen Eigentums belegen.",
-        after: "Rolle nach 1945 und mögliche Verfahren nur quellenbasiert darstellen."
+      name: "Otto Schilling",
+      role: "SS-Sturmbannführer und Leiter des Trichinenschauamts am Düsseldorfer Schlachthof",
+      responsibility: "Otto Schilling war bereits seit 1930 Mitglied der NSDAP und der SS. 1931 wurde er als Hilfswieger am Düsseldorfer Schlachthof eingestellt. Später wurde er Trichinenschauer und schließlich Leiter des Trichinenschauamts. 1939 denunzierte er den jüdischen Geschäftsmann Hugo Heinemann bei der Gestapo. Dieser wurde daraufhin verhaftet und später nach Auschwitz deportiert und ermordet. Während der Deportationen bereicherte sich Schilling am Eigentum jüdischer Menschen. 1943 ermittelte die Kriminalpolizei gegen ihn wegen der Unterschlagung jüdischen Eigentums.",
+      after: "1945 wurde Schilling suspendiert. Trotzdem erhielt er bis zu seinem Lebensende Ruhegehalts- und Pensionszahlungen. 1957 wanderte er in die USA aus. Sein genaues Todesdatum ist in den bisher verwendeten Angaben nicht eindeutig belegt."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Reichsbahn / Transportorganisation",
-        responsibility: "Organisatorische Beteiligung am Transportwesen und konkrete Zuständigkeiten untersuchen.",
-        after: "Nachkriegsverlauf und juristische Aufarbeitung recherchieren."
+      name: "Paul Salitter",
+      role: "Hauptmann der Schutzpolizei und Leiter des Begleitkommandos eines Deportationszuges",
+      responsibility: "Paul Salitter wurde am 15. Dezember 1898 geboren. 1919 trat er in den Polizeidienst in Königsberg ein. 1939 wurde er zur Düsseldorfer Schutzpolizei versetzt. Er war Mitglied der NSDAP und trat 1940 der SS bei. Am 11. Dezember 1941 leitete er das Polizeikommando, das einen Deportationszug mit 1.007 jüdischen Männern, Frauen und Kindern von Düsseldorf in das Ghetto Riga begleitete und bewachte. Nach seiner Rückkehr verfasste er einen Bericht über den Transport. Dieser Bericht dokumentiert unter anderem die katastrophalen Bedingungen während der Deportation und zeigt den Antisemitismus des Verfassers.",
+      after: "1942 wurde Salitter nach Brest-Litowsk versetzt. Später kommandierte er das ukrainische Schutzmannschafts-Bataillon 101. Nach dem Krieg wurde er aus dem Polizeidienst entlassen. Eine gerichtliche Verfolgung erfolgte nicht. Als sein Bericht in den 1960er-Jahren bekannt wurde, bestritt er dessen Echtheit. Er starb am 8. Januar 1972 in Düsseldorf."
       },
       {
-        name: "Person / Dienststelle recherchieren",
-        role: "Weitere beteiligte Stelle",
-        responsibility: "Eine weitere nachweislich beteiligte Person oder Institution mit Belegen darstellen.",
-        after: "Nachkriegszeit und mögliche Strafverfolgung anhand belastbarer Dokumente ergänzen."
-      }
+      name: "Richard Becher",
+      role: "Oberleutnant der Schutzpolizei und Leiter eines Deportations-Begleitkommandos",
+      responsibility: "Richard Becher wurde am 31. Oktober 1896 in Wehbach geboren. 1920 trat er in den Dienst der Schutzpolizei in Bochum ein. Seit 1937 war er Mitglied der NSDAP. 1939 wurde er zur Düsseldorfer Schutzpolizei versetzt und leitete dort einen eigenen Abschnitt. Im Sommer 1942 wurde er zum Leiter des Schutzpolizei-Kommandos bestimmt, das am 25. Juli 1942 einen Deportationszug mit 980 jüdischen Männern, Frauen und Kindern in das Ghetto Theresienstadt begleitete und bewachte. Nur etwa 65 Menschen dieses Transports überlebten den Holocaust.",
+      after: "Nach dem Krieg wurde Becher zunächst aus dem Polizeidienst entlassen. Im Entnazifizierungsverfahren wurde er 1948 als Mitläufer und 1949 als nicht betroffen eingestuft. Anschließend kehrte er in den Polizeidienst zurück. Kurz vor seinem Tod wurde er als Zeuge in einem Ermittlungsverfahren gegen Düsseldorfer Gestapobeamte gehört. Er starb am 12. Oktober 1967 in Düsseldorf."
+      },
     ];
 
     /* =========================================================
